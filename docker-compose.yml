@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: gpu_trades_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gpu_trades
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - gpu_trades_pgdata:/var/lib/postgresql/data
+
+volumes:
+  gpu_trades_pgdata:
